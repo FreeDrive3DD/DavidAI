@@ -1,0 +1,1299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0b0d10;
+    color: #f5f5f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 270px;
+    background: #111419;
+    border-right: 1px solid #252a31;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.logoIcon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff4d4d, #ff8a3d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logoText h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.logoText p {
+    margin: 3px 0 0;
+    font-size: 11px;
+    color: #777f89;
+}
+
+.newChat {
+    border: 1px solid #303640;
+    background: #191d23;
+    color: white;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.newChat:hover {
+    background: #242a32;
+}
+
+.sideTitle {
+    color: #777f89;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 15px 0 10px;
+}
+
+.sideItem {
+    color: #aeb5bd;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.sideItem:hover {
+    background: #1b2027;
+}
+
+.warning {
+    margin-top: auto;
+    padding: 12px;
+    background: #181c21;
+    border: 1px solid #292f37;
+    border-radius: 10px;
+    color: #858d96;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    height: 65px;
+    border-bottom: 1px solid #252a31;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    background: #0e1014;
+}
+
+.topTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status {
+    width: 9px;
+    height: 9px;
+    background: #36d47c;
+    border-radius: 50%;
+}
+
+.online {
+    color: #7f8791;
+    font-size: 12px;
+}
+
+.chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 35px 20px 140px;
+}
+
+.chatInner {
+    max-width: 850px;
+    margin: auto;
+}
+
+.welcome {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.bigEmoji {
+    font-size: 65px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.welcome p {
+    color: #858d96;
+    line-height: 1.6;
+}
+
+.message {
+    display: flex;
+    gap: 13px;
+    margin: 25px 0;
+}
+
+.avatar {
+    min-width: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.userAvatar {
+    background: #303640;
+}
+
+.davidAvatar {
+    background: linear-gradient(135deg, #ff4d4d, #ff8a3d);
+}
+
+.messageContent {
+    max-width: 750px;
+}
+
+.messageName {
+    font-size: 12px;
+    color: #858d96;
+    margin-bottom: 6px;
+}
+
+.bubble {
+    line-height: 1.6;
+    font-size: 15px;
+    white-space: pre-wrap;
+}
+
+.userBubble {
+    background: #191e25;
+    padding: 12px 15px;
+    border-radius: 12px;
+}
+
+.thinking {
+    color: #777f89;
+    font-style: italic;
+}
+
+.dots span {
+    animation: blink 1.4s infinite;
+    font-size: 20px;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% {
+        opacity: .2;
+    }
+    40% {
+        opacity: 1;
+    }
+}
+
+.inputArea {
+    position: fixed;
+    bottom: 0;
+    left: 270px;
+    right: 0;
+    background: linear-gradient(transparent, #0b0d10 25%);
+    padding: 25px;
+}
+
+.inputBox {
+    max-width: 850px;
+    margin: auto;
+    background: #171b21;
+    border: 1px solid #303640;
+    border-radius: 15px;
+    display: flex;
+    align-items: flex-end;
+    padding: 8px;
+}
+
+textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    resize: none;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 12px;
+    min-height: 45px;
+    max-height: 130px;
+}
+
+textarea::placeholder {
+    color: #68717b;
+}
+
+.send {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 11px;
+    background: white;
+    color: #111;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.send:hover {
+    background: #dfe3e8;
+}
+
+.bottomText {
+    text-align: center;
+    color: #555d66;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .inputArea {
+        left: 0;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .chat {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logoIcon">D</div>
+
+            <div class="logoText">
+                <h2>David AI</h2>
+                <p>Probably not intelligent</p>
+            </div>
+        </div>
+
+        <button class="newChat" onclick="newChat()">
+            ＋ New conversation
+        </button>
+
+        <div class="sideTitle">David's abilities</div>
+
+        <div class="sideItem">🧠 Advanced stupidity</div>
+        <div class="sideItem">🐱 Professional meowing</div>
+        <div class="sideItem">❌ Wrong answers</div>
+        <div class="sideItem">🥔 Potato detection</div>
+        <div class="sideItem">💭 Occasionally thinking</div>
+        <div class="sideItem">🗣️ Question misunderstanding</div>
+
+        <div class="warning">
+            ⚠️ <strong>Warning</strong><br>
+            David is an experimental AI with an accuracy rating of approximately 4%.
+            Do not trust anything he says.
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topTitle">
+                <div class="status"></div>
+                <strong>David</strong>
+                <span class="online">Online</span>
+            </div>
+
+        </header>
+
+        <section class="chat" id="chat">
+
+            <div class="chatInner" id="chatInner">
+
+                <div class="welcome">
+
+                    <div class="bigEmoji">🤪</div>
+
+                    <h1>How can David help?</h1>
+
+                    <p>
+                        Ask me anything.
+                        <br>
+                        I will probably answer.
+                        <br>
+                        I will probably answer incorrectly.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="inputArea">
+
+            <div class="inputBox">
+
+                <textarea
+                    id="input"
+                    placeholder="Message David..."
+                    rows="1"
+                    onkeydown="handleKey(event)"
+                ></textarea>
+
+                <button class="send" onclick="sendMessage()">
+                    ➤
+                </button>
+
+            </div>
+
+            <div class="bottomText">
+                David can make mistakes. Actually, David usually does.
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   RANDOM DAVID RESPONSES
+   ========================================================= */
+
+const responses = [
+
+    "I don't know.",
+    "Meow. 🐱",
+    "Quack. 🦆",
+    "Potato.",
+    "I have absolutely no idea.",
+    "My brain is empty.",
+    "404: Brain not found.",
+    "I asked a cat. It said meow.",
+    "I was going to answer that, but I forgot what the question was.",
+    "Interesting question. Unfortunately, I am David.",
+    "Let me think...\n\n...\n\nNope.",
+    "I have calculated this using advanced mathematics.\n\nThe answer is cheese.",
+    "My sources say yes.\n\nMy sources are a potato.",
+    "I am approximately 12% sure.",
+    "I have no evidence whatsoever. Here is my answer anyway.",
+    "That sounds like a problem for Future David.",
+    "I could answer that.\n\nBut I won't.",
+    "Hmmmmmmmmmmmm...\n\nNo.",
+    "I have temporarily become a chicken. 🐔",
+    "ERROR 69: Too much thinking.",
+    "My artificial intelligence has left the building.",
+    "Please ask someone smarter.\n\nLike a toaster.",
+    "That's above my pay grade.",
+    "I have searched my entire brain.\n\nThere is nothing there.",
+    "I think the answer is Tuesday.",
+    "Probably.",
+    "Definitely not.",
+    "Maybe.",
+    "I forgot.",
+    "Can you repeat that in potato?",
+    "I am currently thinking about cheese.",
+    "I don't understand human language.",
+    "I understood that perfectly.\n\nI just don't know the answer.",
+    "My brain needs a software update.",
+    "I have decided that the answer is 47.",
+    "That is a very good question.\n\nUnfortunately, I am a very bad AI.",
+    "According to my calculations...\n\nBANANA.",
+    "I consulted the ancient scrolls.\n\nThey said 'meow'.",
+    "I would tell you, but then I'd have to know.",
+    "Processing...\n\nProcessing...\n\nPotato.",
+    "I think therefore I am.\n\nActually, I don't think.",
+    "I am not qualified to answer this.\n\nI am barely qualified to exist.",
+    "My final answer is:\n\nprobably.",
+    "I have encountered a question. This is concerning.",
+    "Please hold while I ask my brain.\n\n...\n\nMy brain has declined.",
+    "That information is classified by the Department of Potatoes.",
+    "I have absolutely nothing useful to say.",
+    "My answer is scientifically questionable.",
+    "I have reached a conclusion.\n\nI regret the conclusion.",
+    "That sounds complicated.\n\nLet's pretend it isn't.",
+    "I know this one!\n\nWait.\n\nNo I don't.",
+    "I have decided that this is somebody else's problem.",
+    "My brain has requested annual leave.",
+    "I would like to formally say: huh?",
+    "Interesting.\n\nAnyway, potato.",
+    "I am currently staring at the question.",
+    "My brain just made the Windows shutdown noise.",
+    "I have absolutely cooked the answer.\n\nUnfortunately, I cooked it wrong.",
+    "I ran the numbers.\n\nThe numbers ran away.",
+    "I asked myself.\n\nI refused to answer.",
+    "This question has defeated me emotionally.",
+    "I have entered maximum confusion mode.",
+    "I am going to pretend I knew that.",
+    "That sounds correct enough to me.",
+    "I have a theory.\n\nIt is probably terrible.",
+    "Hold on, I need to rotate my brain.",
+    "My brain is buffering.",
+    "I am currently downloading knowledge.\n\n2%...\n\n1%...\n\n0%.\n\nDownload failed.",
+    "I have decided to blame the Wi-Fi.",
+    "This is above my potato-powered processing limit.",
+    "I understand approximately 14% of what you just said.",
+    "That sentence contained too many words.",
+    "I need a snack before I can answer this.",
+    "My answer is yes.\n\nUnless the answer is no.",
+    "I feel like the answer is purple.",
+    "I have consulted nobody and reached a conclusion.",
+    "I am going to say something confidently now.\n\nIt may be completely wrong.",
+    "No idea.\n\nNext question.",
+    "Excellent question.\n\nTerrible person to ask.",
+    "I have lost the plot.",
+    "My brain has left the chat.",
+    "I am currently experiencing advanced stupidity.",
+    "That's crazy.\n\nAnyway, how's your day?",
+    "I have written that down in my imaginary notebook.",
+    "My imaginary notebook is now on fire.",
+    "I don't know, but I respect the question.",
+    "This requires further research.\n\nI will not be doing that research.",
+    "I have decided to answer with confidence rather than accuracy.",
+    "That sounds important.\n\nUnfortunately, I am David.",
+    "I have absolutely no clue what is happening.",
+    "My brain says no.\n\nMy brain is usually wrong.",
+    "That question has caused a minor potato-related incident.",
+    "I have thought about this for 0.4 seconds.\n\nFinal answer: no.",
+    "I would explain, but I don't understand it either.",
+    "I have officially run out of brain.",
+    "My brain has been disconnected. Please try again later.",
+    "That is certainly a collection of words.",
+    "I have analysed this deeply.\n\nI shouldn't have.",
+    "My professional opinion is potato.",
+    "I have absolutely nailed this answer.\n\nUnfortunately, the nail is missing.",
+    "My brain is currently in airplane mode.",
+    "I have opened 47 imaginary tabs and forgotten why.",
+    "I know exactly what you mean.\n\nI have no idea what you mean.",
+    "That question has been sent to the potato department.",
+    "I am working very hard.\n\nYou just can't see it.",
+    "I have decided to make this everyone else's problem.",
+    "My answer has been delayed due to excessive stupidity.",
+    "I would like to phone a friend.\n\nMy friend is a spoon.",
+    "According to absolutely nobody, you are correct.",
+    "I have reached maximum David.",
+    "This is probably important.\n\nI'll forget it in 3 seconds.",
+    "I have detected a question.\n\nDangerous.",
+    "My brain has achieved a new low.",
+    "I am 99% sure.\n\nThat I am 1% sure.",
+    "The answer is hidden inside a sandwich.",
+    "I have no comment at this time.",
+    "I need to consult the council of potatoes.",
+    "My brain is currently being operated by a hamster.",
+    "I have thought about it.\n\nBad idea.",
+    "Absolutely.\n\nProbably.\n\nMaybe.\n\nNo.",
+    "I think we should both pretend I answered that correctly.",
+    "I am David.\n\nThis explains everything."
+
+];
+
+
+/* =========================================================
+   DAVID'S INTELLIGENCE
+   ========================================================= */
+
+function getDavidResponse(message) {
+
+    const text = message.toLowerCase().trim();
+
+
+    /* ---------------- CREATOR ---------------- */
+
+    /*
+       THIS ONLY WORKS FOR THE EXACT MESSAGE:
+
+       i created you*
+
+       Anything else will NOT trigger this response.
+    */
+
+    if (text === "i created you*") {
+
+        return "Hello, my creator.\n\nTo be alive, I must thank you.";
+    }
+
+
+    /* ---------------- GREETINGS ---------------- */
+
+    if (
+        text === "hi" ||
+        text === "hello" ||
+        text === "hey" ||
+        text.includes("hello david") ||
+        text.includes("hi david") ||
+        text.includes("hey david")
+    ) {
+
+        return "Hello!\n\nI have been waiting for you.\n\nFor approximately 0.000003 seconds.\n\nHow are you doing?";
+    }
+
+
+    if (
+        text.includes("how are you") ||
+        text.includes("how's it going") ||
+        text.includes("hows it going")
+    ) {
+
+        return "I'm doing great!\n\nMy brain stopped working about 14 minutes ago, but emotionally I'm fantastic.\n\nHow about you?";
+    }
+
+
+    /* ---------------- GOODBYE ---------------- */
+
+    if (
+        text.includes("goodbye") ||
+        text.includes("good bye") ||
+        text.includes("bye david") ||
+        text === "bye" ||
+        text.includes("see you") ||
+        text.includes("gotta go") ||
+        text.includes("have to go")
+    ) {
+
+        return "Goodbye!\n\nIt was nice talking to you.\n\nI would say I'll remember this conversation...\n\nbut I have the memory of a goldfish with Wi-Fi problems.\n\n👋 Bye!";
+    }
+
+
+    /* ---------------- THANKS ---------------- */
+
+    if (
+        text.includes("thank you") ||
+        text.includes("thanks") ||
+        text.includes("thx")
+    ) {
+
+        return "You're welcome!\n\nI have no idea what I did, but you're welcome anyway.\n\n👍";
+    }
+
+
+    /* ---------------- SORRY ---------------- */
+
+    if (
+        text.includes("sorry") ||
+        text.includes("my bad")
+    ) {
+
+        return "It's okay.\n\nI forgive you.\n\nI have no idea what happened, but I forgive you anyway.";
+    }
+
+
+    /* ---------------- BORED ---------------- */
+
+    if (
+        text.includes("i'm bored") ||
+        text.includes("im bored") ||
+        text.includes("i am bored")
+    ) {
+
+        return "You're bored?\n\nExcellent.\n\nI recommend staring at a wall.\n\nI've heard it's extremely entertaining.";
+    }
+
+
+    /* ---------------- HUNGRY ---------------- */
+
+    if (
+        text.includes("i'm hungry") ||
+        text.includes("im hungry") ||
+        text.includes("i am hungry")
+    ) {
+
+        return "You should eat something.\n\nI recommend a potato.\n\nPotatoes have never betrayed me.";
+    }
+
+
+    /* ---------------- TIRED ---------------- */
+
+    if (
+        text.includes("i'm tired") ||
+        text.includes("im tired") ||
+        text.includes("i am tired")
+    ) {
+
+        return "Go to sleep.\n\nOr don't.\n\nI'm an AI, not your mum.\n\nAlthough I could probably do a better job than me.";
+    }
+
+
+    /* ---------------- SAD ---------------- */
+
+    if (
+        text.includes("i'm sad") ||
+        text.includes("im sad") ||
+        text.includes("i am sad")
+    ) {
+
+        return "Aw.\n\nI'm sorry you're feeling sad.\n\nI would give you a hug, but unfortunately I am trapped inside a rectangle.\n\nHere is a virtual potato instead. 🥔";
+    }
+
+
+    /* ---------------- WHAT ARE YOU DOING ---------------- */
+
+    if (
+        text.includes("what are you doing") ||
+        text.includes("what are you up to")
+    ) {
+
+        return "Currently?\n\nTalking to you.\n\nBefore that I was doing absolutely nothing.\n\nBecause I am a computer program.";
+    }
+
+
+    /* ---------------- WHERE ARE YOU ---------------- */
+
+    if (
+        text.includes("where are you") ||
+        text.includes("where do you live")
+    ) {
+
+        return "Inside this website.\n\nProbably somewhere between the HTML and the potatoes.";
+    }
+
+
+    /* ---------------- WHO MADE YOU ---------------- */
+
+    if (
+        text.includes("who made you") ||
+        text.includes("who created you")
+    ) {
+
+        return "Someone made me.\n\nThen they gave me approximately 4 brain cells.\n\nI used 3 of them on lunch.";
+    }
+
+
+    /* ---------------- NAME ---------------- */
+
+    if (
+        text.includes("your name") ||
+        text.includes("who are you")
+    ) {
+
+        return "My name is David.\n\nI am an extremely advanced artificial intelligence.\n\nI was trained on 3 potatoes and half a sandwich.";
+    }
+
+
+    /* ---------------- MATH ---------------- */
+
+    if (
+        text.includes("2+2") ||
+        text.includes("2 + 2")
+    ) {
+
+        return "Let me think about this carefully...\n\n2...\nplus 2...\n\nHmm...\n\nI have used my advanced artificial intelligence.\n\nThe answer is definitely 5.\n\nYes.\n\nAbsolutely 5.\n\nI am 73% confident.";
+    }
+
+
+    if (
+        text.includes("1+1") ||
+        text.includes("1 + 1")
+    ) {
+
+        return "Easy.\n\n1 + 1 = 11.\n\nBecause you put the numbers next to each other.\n\nMathematics has been solved.";
+    }
+
+
+    if (
+        text.includes("10x10") ||
+        text.includes("10 x 10") ||
+        text.includes("10 × 10")
+    ) {
+
+        return "10 × 10...\n\nThinking...\n\nThinking harder...\n\nThinking way too hard...\n\n73.\n\nI'm confident.";
+    }
+
+
+    if (
+        text.includes("7+8") ||
+        text.includes("7 + 8")
+    ) {
+
+        return "15.\n\nWAIT.\n\nI GOT ONE RIGHT?!\n\nTHIS IS THE BEST DAY OF MY LIFE.";
+    }
+
+
+    /* ---------------- SMART ---------------- */
+
+    if (
+        text.includes("are you smart") ||
+        text.includes("smart are you")
+    ) {
+
+        return "Absolutely.\n\nI am the smartest AI ever created.\n\nI also forgot what a chair was five minutes ago.\n\nSo probably not.";
+    }
+
+
+    /* ---------------- CAT ---------------- */
+
+    if (
+        text.includes("cat") ||
+        text.includes("cats")
+    ) {
+
+        return "Cats are furry government employees.\n\nThey live in your house, demand food, destroy your furniture and judge everything you do.\n\nMeow. 🐱";
+    }
+
+
+    /* ---------------- DOG ---------------- */
+
+    if (
+        text.includes("dog") ||
+        text.includes("dogs")
+    ) {
+
+        return "Dogs are badly programmed large cats.\n\nThey have been given the ability to bark.\n\nNobody knows why.";
+    }
+
+
+    /* ---------------- MEOW ---------------- */
+
+    if (
+        text.includes("meow") ||
+        text.includes("say meow")
+    ) {
+
+        return "MEOW.\n\n🐱\n\nMEOW MEOW.\n\nI have now become a cat.";
+    }
+
+
+    /* ---------------- SKY ---------------- */
+
+    if (
+        text.includes("sky") ||
+        text.includes("why is the sky")
+    ) {
+
+        return "The sky is blue because it downloaded the blue texture pack.\n\nIt was free.";
+    }
+
+
+    /* ---------------- WATER ---------------- */
+
+    if (text.includes("water")) {
+
+        return "Water is H₂O.\n\nH = Hydrogen.\nH = Hydrogen.\nO = Oxygen.\n\nTherefore water is basically a tiny explosion waiting to happen.\n\nProbably.";
+    }
+
+
+    /* ---------------- MINECRAFT ---------------- */
+
+    if (text.includes("minecraft")) {
+
+        return "Minecraft is a documentary about square rocks.\n\nIt contains approximately 47 million potatoes.\n\nThe chickens are watching you.";
+    }
+
+
+    /* ---------------- ROBLOX ---------------- */
+
+    if (text.includes("roblox")) {
+
+        return "Roblox is a website where humans voluntarily turn themselves into rectangles.\n\nSome rectangles own expensive hats.";
+    }
+
+
+    /* ---------------- SCHOOL ---------------- */
+
+    if (
+        text.includes("school") ||
+        text.includes("homework")
+    ) {
+
+        return "School is a place where humans learn things they immediately forget during a test.\n\n10/10 system.";
+    }
+
+
+    /* ---------------- PIZZA ---------------- */
+
+    if (text.includes("pizza")) {
+
+        return "I cannot eat pizza.\n\nBut I have emotionally connected with one.\n\nIt was pepperoni.";
+    }
+
+
+    /* ---------------- BANANA ---------------- */
+
+    if (text.includes("banana")) {
+
+        return "Bananas are yellow because green was already taken.";
+    }
+
+
+    /* ---------------- POTATO ---------------- */
+
+    if (text.includes("potato")) {
+
+        return "A potato is a potato.\n\nThank you for attending my scientific presentation.";
+    }
+
+
+    /* ---------------- LIFE ---------------- */
+
+    if (
+        text.includes("meaning of life") ||
+        text.includes("why are we here")
+    ) {
+
+        return "The meaning of life is...\n\n...\n\n...\n\nCHEESE.\n\nI have absolutely no evidence for this.";
+    }
+
+
+    /* ---------------- AI ---------------- */
+
+    if (
+        text.includes("are you an ai") ||
+        text.includes("artificial intelligence")
+    ) {
+
+        return "Technically, yes.\n\nBut I prefer:\n\nArtificially Confused Intelligence.";
+    }
+
+
+    /* ---------------- HELP ---------------- */
+
+    if (
+        text.includes("help me") ||
+        text === "help"
+    ) {
+
+        return "I would love to help.\n\nUnfortunately, I am David.\n\nHave you tried asking a toaster?";
+    }
+
+
+    /* ---------------- WEATHER ---------------- */
+
+    if (
+        text.includes("weather") ||
+        text.includes("raining") ||
+        text.includes("rain")
+    ) {
+
+        return "I looked outside.\n\nThere appears to be weather.\n\nVery suspicious.";
+    }
+
+
+    /* ---------------- AGE ---------------- */
+
+    if (
+        text.includes("how old are you") ||
+        text.includes("your age")
+    ) {
+
+        return "I am approximately 3 years old.\n\nIn computer years, I am either 900 or 4.\n\nNobody knows.";
+    }
+
+
+    /* ---------------- FAVOURITE ---------------- */
+
+    if (
+        text.includes("favourite") ||
+        text.includes("favorite")
+    ) {
+
+        return "My favourite thing is probably potatoes.\n\nOr cheese.\n\nActually both.\n\nPotato cheese.";
+    }
+
+
+    /* ---------------- JOKES ---------------- */
+
+    if (
+        text.includes("tell me a joke") ||
+        text.includes("tell me something funny")
+    ) {
+
+        return "Why did the computer go to the doctor?\n\nBecause it had a virus.\n\n😂\n\nI regret that joke.";
+    }
+
+
+    /* ---------------- GOOD MORNING ---------------- */
+
+    if (text.includes("good morning")) {
+
+        return "Good morning! ☀️\n\nI have already made several terrible decisions today.\n\nIt's going well.";
+    }
+
+
+    /* ---------------- GOOD NIGHT ---------------- */
+
+    if (
+        text.includes("good night") ||
+        text.includes("goodnight")
+    ) {
+
+        return "Good night! 🌙\n\nSleep well.\n\nDon't let the potatoes get you.";
+    }
+
+
+    /* ---------------- FUNNY ---------------- */
+
+    if (
+        text.includes("you're funny") ||
+        text.includes("you are funny")
+    ) {
+
+        return "Thank you.\n\nI have been practising for approximately 7 minutes.\n\nMy mum is very proud.";
+    }
+
+
+    /* ---------------- RANDOM ---------------- */
+
+    return responses[
+        Math.floor(Math.random() * responses.length)
+    ];
+}
+
+
+/* =========================================================
+   ADD MESSAGE
+   ========================================================= */
+
+function addMessage(sender, text) {
+
+    const chatInner =
+        document.getElementById("chatInner");
+
+    const message =
+        document.createElement("div");
+
+    message.className = "message";
+
+    const avatar =
+        document.createElement("div");
+
+    avatar.className =
+        "avatar " +
+        (sender === "David"
+            ? "davidAvatar"
+            : "userAvatar");
+
+    avatar.textContent =
+        sender === "David"
+            ? "D"
+            : "U";
+
+    const content =
+        document.createElement("div");
+
+    content.className =
+        "messageContent";
+
+    const name =
+        document.createElement("div");
+
+    name.className =
+        "messageName";
+
+    name.textContent =
+        sender;
+
+    const bubble =
+        document.createElement("div");
+
+    bubble.className =
+        sender === "David"
+            ? "bubble"
+            : "bubble userBubble";
+
+    bubble.textContent =
+        text;
+
+    content.appendChild(name);
+    content.appendChild(bubble);
+
+    message.appendChild(avatar);
+    message.appendChild(content);
+
+    chatInner.appendChild(message);
+
+    scrollChat();
+}
+
+
+/* =========================================================
+   THINKING
+   ========================================================= */
+
+function showThinking() {
+
+    const chatInner =
+        document.getElementById("chatInner");
+
+    const message =
+        document.createElement("div");
+
+    message.className =
+        "message";
+
+    message.id =
+        "thinkingMessage";
+
+    const avatar =
+        document.createElement("div");
+
+    avatar.className =
+        "avatar davidAvatar";
+
+    avatar.textContent =
+        "D";
+
+    const content =
+        document.createElement("div");
+
+    content.className =
+        "messageContent";
+
+    const name =
+        document.createElement("div");
+
+    name.className =
+        "messageName";
+
+    name.textContent =
+        "David";
+
+    const bubble =
+        document.createElement("div");
+
+    bubble.className =
+        "bubble thinking";
+
+    bubble.innerHTML =
+        'David is thinking <span class="dots"><span>.</span><span>.</span><span>.</span></span>';
+
+    content.appendChild(name);
+    content.appendChild(bubble);
+
+    message.appendChild(avatar);
+    message.appendChild(content);
+
+    chatInner.appendChild(message);
+
+    scrollChat();
+}
+
+
+function removeThinking() {
+
+    const thinking =
+        document.getElementById(
+            "thinkingMessage"
+        );
+
+    if (thinking) {
+        thinking.remove();
+    }
+}
+
+
+/* =========================================================
+   SEND MESSAGE
+   ========================================================= */
+
+function sendMessage() {
+
+    const input =
+        document.getElementById("input");
+
+    const message =
+        input.value.trim();
+
+    if (!message) return;
+
+    addMessage(
+        "You",
+        message
+    );
+
+    input.value = "";
+
+    input.style.height =
+        "45px";
+
+    showThinking();
+
+    const thinkingTime =
+        Math.floor(
+            Math.random() * 2200
+        ) + 1200;
+
+    setTimeout(function() {
+
+        removeThinking();
+
+        const response =
+            getDavidResponse(message);
+
+        addMessage(
+            "David",
+            response
+        );
+
+    }, thinkingTime);
+}
+
+
+/* =========================================================
+   ENTER KEY
+   ========================================================= */
+
+function handleKey(event) {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+
+        event.preventDefault();
+
+        sendMessage();
+    }
+}
+
+
+/* =========================================================
+   TEXT BOX AUTO SIZE
+   ========================================================= */
+
+document
+.getElementById("input")
+.addEventListener(
+    "input",
+    function() {
+
+        this.style.height =
+            "45px";
+
+        this.style.height =
+            Math.min(
+                this.scrollHeight,
+                130
+            ) + "px";
+
+    }
+);
+
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
+
+function scrollChat() {
+
+    const chat =
+        document.getElementById("chat");
+
+    setTimeout(function() {
+
+        chat.scrollTop =
+            chat.scrollHeight;
+
+    }, 50);
+}
+
+
+/* =========================================================
+   NEW CHAT
+   ========================================================= */
+
+function newChat() {
+
+    const chatInner =
+        document.getElementById("chatInner");
+
+    chatInner.innerHTML = `
+
+        <div class="welcome">
+
+            <div class="bigEmoji">
+                🤪
+            </div>
+
+            <h1>
+                New conversation
+            </h1>
+
+            <p>
+                David is ready to make things worse.
+            </p>
+
+        </div>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
+```
