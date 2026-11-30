@@ -1,40 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>David AI — Launcher</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#07080d;color:#e9ecff;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 16px;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(600px 400px at 20% 20%,rgba(139,92,246,.22),transparent),radial-gradient(500px 400px at 85% 75%,rgba(34,211,238,.16),transparent);z-index:-1;animation:d 18s ease-in-out infinite alternate}
-@keyframes d{to{transform:translate(4%,-3%) scale(1.08)}}
-h1{font-size:clamp(28px,5vw,44px);margin:0 0 6px;background:linear-gradient(90deg,#22d3ee,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#7c84a8;margin:0 0 34px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;width:100%;max-width:960px}
-.card{padding:26px;border-radius:22px;background:rgba(20,23,34,.72);backdrop-filter:blur(16px);border:1px solid rgba(120,140,255,.16);display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s,box-shadow .25s;animation:in .6s both}
-.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}
-@keyframes in{from{opacity:0;transform:translateY(20px)}}
-.card:hover{transform:translateY(-8px);border-color:var(--c);box-shadow:0 14px 40px -10px var(--c)}
-.ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:28px;font-weight:800;color:#06070c;background:var(--g)}
-.ver{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--c)}
-h2{margin:0;font-size:22px}
-p{margin:0;color:#8f97bb;line-height:1.5;flex:1;font-size:14px}
-a.go{text-align:center;text-decoration:none;color:#06070c;font-weight:700;padding:12px;border-radius:12px;background:var(--g);transition:filter .2s}
-a.go:hover{filter:brightness(1.15)}
-.d1{--c:#ff7a45;--g:linear-gradient(135deg,#ff4d4d,#ff8a3d)}
-.d2{--c:#4da3ff;--g:linear-gradient(135deg,#3b82f6,#60a5fa)}
-.d3{--c:#22d3ee;--g:linear-gradient(135deg,#22d3ee,#8b5cf6)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>David 2.0</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<h1>David AI</h1>
-<p class="sub">Choose your David. Lower your expectations accordingly.</p>
-<div class="grid">
-  <div class="card d1"><div class="ic">D</div><div class="ver">Version 1</div><h2>David 1 — The Original</h2><p>The classic. Scripted, potato-powered and proudly useless.</p><a class="go" href="david1.html">Launch David 1</a></div>
-  <div class="card d2"><div class="ic">D²</div><div class="ver">Version 2</div><h2>David 2 — The Upgrade</h2><p>More responses, a name prompt and an admin panel. Still not smart.</p><a class="go" href="david2.html">Launch David 2</a></div>
-  <div class="card d3"><div class="ic">3</div><div class="ver">Version 3</div><h2>David 3 — The New Generation</h2><p>Sillier, chaotic and futuristic. Includes a Smart Mode that actually works.</p><a class="go" href="david3.html">Launch David 3</a></div>
-</div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="screen">
+        <div class="loginBox">
+            <h1>🤪 David 2.0</h1>
+            <h2>The World's Least Intelligent AI</h2>
+
+            <p>Enter your name to begin.</p>
+
+            <input
+                id="usernameInput"
+                type="text"
+                placeholder="Enter your name"
+                maxlength="20"
+                onkeydown="if (event.key === 'Enter') joinDavid()"
+            >
+
+            <button onclick="joinDavid()">
+                Enter David
+            </button>
+
+            <p id="loginMessage" class="error"></p>
+        </div>
+    </div>
+
+
+    <!-- BANNED SCREEN -->
+    <div id="bannedScreen" class="screen bannedScreen">
+        <div class="loginBox">
+            <div class="bannedIcon">🚫</div>
+
+            <h1>You are banned</h1>
+
+            <p>This account has been banned from David 2.0.</p>
+
+            <p class="smallText">
+                You cannot access David while this account is banned.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- MAIN APP -->
+    <div id="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>🤪 David 2.0</h2>
+
+            <button onclick="newChat()">➕ New Chat</button>
+
+            <button onclick="toggleSmartMode()">
+                🧠 Smart Mode
+            </button>
+
+            <p id="smartStatus">Smart Mode: OFF</p>
+
+            <hr>
+
+            <p class="sidebarTitle">Account</p>
+            <p id="accountName">User</p>
+
+            <button onclick="logout()">Log Out</button>
+        </aside>
+
+
+        <!-- MAIN CHAT AREA -->
+        <main class="main">
+
+            <header class="header">
+                <h1>🤖 David is online</h1>
+
+                <p>
+                    Trained on approximately 3 potatoes.
+                </p>
+            </header>
+
+
+            <!-- CHAT MESSAGES -->
+            <section id="chat" class="chat">
+                <div class="message ai">
+                    <strong>David:</strong>
+                    <p>Hello! Ask me something. I probably won't know.</p>
+                </div>
+            </section>
+
+
+            <!-- INPUT AREA -->
+            <div class="inputArea">
+                <div class="inputBox">
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Ask David something..."
+                        rows="1"
+                        onkeydown="handleKey(event)"
+                    ></textarea>
+
+                    <button onclick="sendMessage()">
+                        Send
+                    </button>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+
+    <!-- ADMIN PANEL -->
+    <div id="adminOverlay" class="adminOverlay">
+
+        <div class="adminPanel">
+
+            <button class="closeButton" onclick="closeAdmin()">
+                ✖
+            </button>
+
+            <h1>⚙️ Admin Panel</h1>
+
+            <p>Admin: Ollie123</p>
+
+            <hr>
+
+            <h2>Ban User</h2>
+
+            <input
+                id="banUsernameInput"
+                type="text"
+                placeholder="Username to ban"
+            >
+
+            <button onclick="banUser()">🚫 Ban User</button>
+
+            <hr>
+
+            <h2>Unban User</h2>
+
+            <input
+                id="unbanUsernameInput"
+                type="text"
+                placeholder="Username to unban"
+            >
+
+            <button onclick="unbanUser()">✅ Unban User</button>
+
+            <hr>
+
+            <button onclick="showSystemInfo()">
+                System Information
+            </button>
+
+            <p id="adminMessage"></p>
+
+        </div>
+    </div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
