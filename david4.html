@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>David 4 - Still the Stupidest AI</title>
+<link rel="stylesheet" href="david4.css">
+</head>
+<body class="theme-neon">
+
+<!-- Name prompt -->
+<div id="nameOverlay" class="overlay">
+  <form id="nameForm" class="card" autocomplete="off">
+    <h1>David 4</h1>
+    <p class="sub">Officially still the stupidest AI in the world.</p>
+    <label for="nameInput">What's your name?</label>
+    <input id="nameInput" type="text" maxlength="24" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <button type="submit" class="primary">Meet David</button>
+  </form>
+</div>
+
+<!-- David OS boot screen -->
+<div id="boot" class="boot hidden">
+  <div class="boot-logo">David OS</div>
+  <div id="bootMsg" class="boot-msg">Starting David OS...</div>
+  <div class="bar"><i id="bootBar"></i></div>
+</div>
+
+<!-- David OS desktop icons -->
+<div id="desktopIcons" class="desktop-icons">
+  <button data-icon="potatoes"><span>🥔</span>My Potatoes</button>
+  <button data-icon="cats"><span>📁</span>Cat Folder</button>
+  <button data-icon="bin"><span>🗑️</span>Recycle Bin</button>
+  <button data-icon="exe"><span>💾</span>David.exe</button>
+</div>
+
+<!-- Main app / window -->
+<div id="app" class="app">
+  <div id="titlebar" class="titlebar">
+    <span class="tb-title">David 4</span>
+    <span class="tb-btns">
+      <button type="button" data-win="min" aria-label="Minimise">_</button>
+      <button type="button" data-win="max" aria-label="Maximise">□</button>
+      <button type="button" data-win="close" aria-label="Close">×</button>
+    </span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>David <b>4</b></h1>
+      <p>The stupidest AI in the world</p>
+    </div>
+    <div class="modes" role="group" aria-label="David's brain">
+      <button type="button" class="mode-btn" data-mode="dumb">Dumb</button>
+      <button type="button" class="mode-btn" data-mode="smart">Smart</button>
+      <button type="button" class="mode-btn" data-mode="smart2">Smart 2.0</button>
+    </div>
+    <div class="tools">
+      <button type="button" id="dailyToggle" title="Show or hide the daily cards" aria-label="Daily cards">📅</button>
+      <button type="button" id="achBtn" title="Achievements" aria-label="Achievements">🏆</button>
+      <button type="button" id="themeBtn" title="Switch theme" aria-label="Switch theme">🖥️</button>
+      <button type="button" id="renameBtn" title="Change name" aria-label="Change name">🙋</button>
+      <button type="button" id="clearBtn" title="Clear chat" aria-label="Clear chat">🧹</button>
+    </div>
+  </header>
+
+  <p id="modeInfo" class="mode-info"></p>
+
+  <section id="daily" class="daily">
+    <article class="dcard">
+      <h3>💬 Quote of the Day</h3>
+      <p id="qIntro" class="intro"></p>
+      <blockquote id="qText"></blockquote>
+      <cite id="qBy"></cite>
+    </article>
+    <article class="dcard">
+      <h3>🥔 David's Fact of the Day</h3>
+      <p id="fText" class="fact"></p>
+      <button type="button" id="fcBtn" class="mini">Fact check</button>
+      <p id="fcOut" class="intro"></p>
+    </article>
+  </section>
+
+  <main id="chat" class="chat" aria-live="polite"></main>
+
+  <div id="chips" class="chips"></div>
+
+  <form id="composer" class="composer" autocomplete="off">
+    <input id="msgInput" type="text" placeholder="Say something to David..." maxlength="300" autocapitalize="sentences">
+    <button type="submit" class="primary">Send</button>
+  </form>
+</div>
+
+<!-- David OS taskbar -->
+<div id="startMenu" class="start-menu hidden">
+  <button data-start="neon">🌌 Switch to Neon theme</button>
+  <button data-start="potatoes">🥔 My Potatoes</button>
+  <button data-start="cats">📁 Cat Folder</button>
+  <button data-start="bin">🗑️ Recycle Bin</button>
+  <button data-start="shutdown">⏻ Shut Down</button>
+</div>
+<div id="taskbar" class="taskbar">
+  <button id="startBtn" type="button">⊞ Start</button>
+  <span class="task-item">David 4</span>
+  <span id="clock" class="clock"></span>
+</div>
+
+<!-- Fake OS dialog -->
+<div id="dialog" class="dialog hidden" role="alertdialog" aria-labelledby="dlgTitle">
+  <div class="dlg-title"><span id="dlgTitle"></span></div>
+  <div class="dlg-body">
+    <span class="dlg-icon">⚠️</span>
+    <p id="dlgMsg"></p>
+  </div>
+  <button id="dlgOk" type="button">OK</button>
+</div>
+
+<!-- Crash screen -->
+<div id="crash" class="crash hidden">
+  <div class="crash-face">:(</div>
+  <p id="crashMsg">David has encountered a problem.</p>
+  <div class="bar"><i id="crashBar"></i></div>
+</div>
+
+<!-- Achievements -->
+<div id="achModal" class="overlay hidden">
+  <div class="card wide">
+    <h2>Achievements</h2>
+    <ul id="achList" class="ach-list"></ul>
+    <button type="button" id="achClose" class="primary">Close</button>
+  </div>
+</div>
+
+<!-- Admin panel -->
+<div id="adminModal" class="overlay hidden">
+  <div class="card wide admin">
+    <h2>Admin panel</h2>
+    <p class="sub">Changes here only affect this device.</p>
+
+    <label for="aQuote">Force the quote</label>
+    <div class="row"><select id="aQuote"></select><button type="button" id="aQuoteSet">Set</button></div>
+
+    <label for="aFact">Force the fact</label>
+    <div class="row"><select id="aFact"></select><button type="button" id="aFactSet">Set</button></div>
+
+    <button type="button" id="aReset">Go back to date-based quote and fact</button>
+
+    <label for="aSay">Make David say something</label>
+    <div class="row"><input id="aSay" type="text" maxlength="300" placeholder="David says..."><button type="button" id="aSayBtn">Say</button></div>
+
+    <label class="check"><input type="checkbox" id="aRandomCrash"> Random crashes in Dumb mode</label>
+    <div class="row">
+      <button type="button" id="aCrash">Crash David now</button>
+      <button type="button" id="aAchReset">Reset achievements</button>
+      <button type="button" id="aClearChat">Clear chat</button>
+    </div>
+
+    <pre id="aStats" class="stats"></pre>
+    <button type="button" id="aClose" class="primary">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="david4.js"></script>
+</body>
+</html>
